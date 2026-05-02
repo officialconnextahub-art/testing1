@@ -1,0 +1,154 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+html,
+body,
+#root {
+  background: #0f0f14;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-enter-200 {
+  animation: fadeInUp 0.2s ease-out;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.category-card {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.category-card:active {
+  transform: scale(0.96);
+}
+
+.category-card.selected {
+  border: 1px solid #6a5cff;
+  box-shadow: 0 0 12px rgba(106, 92, 255, 0.4);
+  background: rgba(106, 92, 255, 0.1);
+}
+
+button,
+[role='button'],
+.category-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  /* Mobile web games: lock game screen to viewport (no outer page scroll) */
+  .game-ui-theme {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .game-screen-enter {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .lg\:hidden.fixed.top-0.left-0.right-0.h-14 {
+    top: 0;
+    padding-top: 0;
+  }
+
+  .lg\:hidden.fixed.top-0.left-0.bottom-0.w-\[75\%\].max-w-xs.bg-gray-900.z-50 {
+    top: 0;
+  }
+
+  .lg\:ml-64.h-full.pt-14.lg\:pt-0 {
+    padding-top: 56px;
+  }
+
+  /* Random chat + friends: keep input visible, only messages scroll */
+  .border-t.border-gray-800.bg-gray-900.p-4 {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+
+  /* Games mobile chat sheet: container should not scroll */
+  .lg\:hidden.fixed.inset-0.z-50.bg-black\/75.backdrop-blur-sm.flex.items-end > div,
+  .lg\:hidden.fixed.inset-0.z-\[9999\].bg-black\/75.backdrop-blur-sm.flex.items-end > div {
+    height: min(88dvh, calc(100dvh - 70px));
+    overflow: hidden;
+  }
+
+  /* In mobile game chat, only message list scrolls */
+  .lg\:hidden.fixed.inset-0.z-50.bg-black\/75.backdrop-blur-sm.flex.items-end > div .flex-1.min-h-0.overflow-y-auto.py-3.space-y-2\.5,
+  .lg\:hidden.fixed.inset-0.z-\[9999\].bg-black\/75.backdrop-blur-sm.flex.items-end > div .flex-1.min-h-0.overflow-y-auto.py-3.space-y-2\.5 {
+    overflow-y: auto;
+  }
+
+  /* Mobile game chat input docked at bottom */
+  .lg\:hidden.fixed.inset-0.z-50.bg-black\/75.backdrop-blur-sm.flex.items-end > div .pt-3.border-t.border-gray-800\/80,
+  .lg\:hidden.fixed.inset-0.z-\[9999\].bg-black\/75.backdrop-blur-sm.flex.items-end > div .pt-3.border-t.border-gray-800\/80 {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    background: linear-gradient(to top, rgba(17, 24, 39, 0.98), rgba(17, 24, 39, 0.92));
+  }
+
+  .chat-container {
+    position: fixed;
+    bottom: 70px;
+  }
+
+  /* AI chat input: slightly higher on mobile web only */
+  .ai-chat-input-dock {
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 768px) and (display-mode: standalone) {
+  .game-ui-theme {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .game-screen-enter {
+    height: auto;
+  }
+
+  .lg\:hidden.fixed.top-0.left-0.right-0.h-14 {
+    top: 34px;
+  }
+
+  .lg\:hidden.fixed.top-0.left-0.bottom-0.w-\[75\%\].max-w-xs.bg-gray-900.z-50 {
+    top: 34px;
+  }
+
+  .lg\:ml-64.h-full.pt-14.lg\:pt-0 {
+    padding-top: 90px;
+  }
+
+}
